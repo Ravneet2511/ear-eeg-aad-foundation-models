@@ -1,0 +1,2 @@
+--model m2ft --ds dtu2020 --setup S-full --fold 0 --block SMOKE --batch 64 --no-save
+--model b2 --ds dtu2020 --setup S-full --fold 0 --block SMOKE --no-save

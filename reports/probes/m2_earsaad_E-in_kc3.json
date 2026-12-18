@@ -1,0 +1,18 @@
+{
+ "model": "m2",
+ "ds": "earsaad",
+ "setup": "E-in",
+ "val_listeners": 9,
+ "val_acc_5s": 0.5243,
+ "kc3_p": 0.01953125,
+ "kc3_pass": true,
+ "val_mean_acc": {
+  "1": 0.5054,
+  "2": 0.5144,
+  "5": 0.5243,
+  "10": 0.5236,
+  "20": 0.5481,
+  "30": 0.5444
+ },
+ "val_median_mesd": 600.0
+}
