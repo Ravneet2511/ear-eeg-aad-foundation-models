@@ -1,0 +1,6 @@
+dataset: avgc
+seed: 20261214
+folds: [['sub11', 'sub12', 'sub16'], ['sub07', 'sub08', 'sub13'], ['sub01', 'sub10', 'sub14'], ['sub09', 'sub15'], ['sub03', 'sub04']]
+half_A: listener-only
+min_train_h_per_fold: None
+min_test_h_per_fold: None

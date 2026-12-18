@@ -1,0 +1,18 @@
+{
+ "model": "m1",
+ "ds": "avgc",
+ "setup": "S-full",
+ "val_listeners": 6,
+ "val_acc_5s": 0.4968,
+ "kc3_p": 0.578125,
+ "kc3_pass": false,
+ "val_mean_acc": {
+  "1": 0.4953,
+  "2": 0.4982,
+  "5": 0.4968,
+  "10": 0.4984,
+  "20": 0.4982,
+  "30": 0.4972
+ },
+ "val_median_mesd": 600.0
+}

@@ -1,0 +1,32 @@
+{
+ "recipe": "lpft",
+ "selected_on": "content-disjoint validation cell, 5 folds",
+ "mean_val_b": {
+  "M2-adapt lora": 0.4988600569992798,
+  "M2-adapt lpft": 0.515254676485355,
+  "M2-adapt ft": 0.48927107068834563
+ },
+ "half_a_mean_val": null,
+ "hyperparameters": {
+  "dtu2020": {
+   "model": "m2alpft",
+   "target": "dtu2020",
+   "tuned_on": "earsaad fold 0 E-around",
+   "best_val": 0.95625,
+   "lr": 0.0004678105343691423,
+   "wd": 0.0006952045338376227,
+   "dropout": 0.23824318153294943,
+   "gpu_h": 0.4181472467051611
+  },
+  "earsaad": {
+   "model": "m2alpft",
+   "target": "earsaad",
+   "tuned_on": "dtu2020 fold 0 E-in",
+   "best_val": 0.8498293515358362,
+   "lr": 0.0004678105343691423,
+   "wd": 0.0006952045338376227,
+   "dropout": 0.23824318153294943,
+   "gpu_h": 0.261053587992986
+  }
+ }
+}

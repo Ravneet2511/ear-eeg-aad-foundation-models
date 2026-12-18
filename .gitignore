@@ -1,0 +1,19 @@
+# raw and derived data are never redistributed; only split index files are released
+/data/*
+!/data/splits/
+/data/splits/_superseded*/
+mlruns/
+logs/
+*.ckpt
+*.pt
+*.pth
+*.h5
+*.parquet
+*.db
+__pycache__/
+.pytest_cache/
+.vhdx
+~$*.docx
+reports/tables/b1_li_*.csv
+reports/**/_superseded*/
+reports/compute_trial_raw.jsonl

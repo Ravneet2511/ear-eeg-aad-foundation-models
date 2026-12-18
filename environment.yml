@@ -1,0 +1,32 @@
+name: eegaad
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy<2.1
+  - scipy
+  - pandas
+  - h5py
+  - pyarrow
+  - statsmodels
+  - scikit-learn
+  - matplotlib
+  - pyyaml
+  - pytest
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - torch==2.5.1
+      - mne
+      - mne-bids
+      - pymatreader
+      - mtrf
+      - gammatone @ git+https://github.com/detly/gammatone.git
+      - optuna
+      - mlflow
+      - omegaconf
+      - remotezip
+      - einops
+      - timm
