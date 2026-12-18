@@ -78,7 +78,9 @@ ok = bool(p < 0.05 and abs(acc.mean() - VAL_B2_SFULL) <= 0.05)
     f"CoupleFlow (different split and negatives, context only): 0.796.\n\n**G2: {'PASS' if ok else 'FAIL'}**\n",
     encoding="utf-8")
 print(f"G2 {'PASS' if ok else 'FAIL'}: acc {acc.mean():.3f}, p {p:.2g}, twin {twin.mean():.3f}", flush=True)
+DONE = RUNS / "MAIN_DONE"  # watchdog end marker
 if not ok:
+    DONE.write_text("stopped at G2 (FAIL)\n")
     sys.exit("G2 failed: fix the B2 pipeline before any further test scoring (PROTOCOL.md 6).")
 
 # (2) P1 setups
@@ -104,4 +106,5 @@ for fold in range(5):
         run("M2", ds, setup, fold, 11, null=True)
     for seed in (11, 22):
         run("A1", "dtu2020", "S-full", fold, seed)
+DONE.write_text("main test runs finished\n")
 print("main test runs finished", flush=True)
