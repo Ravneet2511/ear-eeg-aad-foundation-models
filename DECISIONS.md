@@ -232,3 +232,33 @@ Post hoc, descriptive: P1 tie handling. 9 of 33 pairs are capped under both mode
 registered Wilcoxon (zero_method="wilcox"); 18 of the 24 informative pairs favour T*. Pratt, zsplit, sign test
 and caps of 300/1200 s all give one-sided p > 0.99 (scripts/p1_sensitivity.py, reports/P1_sensitivity.md).
 The registered P1 verdict is unchanged.
+
+## D-024 Post hoc positive control: CBraMod pipeline on its own published benchmark
+Date: 2026-12-20 (after all registered results were final; written before the data were downloaded or any run).
+Reason: reviewers can attribute the P1 null result to a broken foundation-model pipeline (weights, input units,
+patching). Test: reproduce CBraMod's published MentalArithmetic result (Wang et al., ICLR 2025, Table 12: balanced
+accuracy 0.7256 +- 0.0132, AUROC 0.7905) with OUR loader (src/models/fm_wrappers.load_cbramod, 200 Hz, uV/100,
+1-s patches) and the official preprocessing, subject split (files 1-56 train, 57-64 val, 65-72 test), head, loss,
+optimiser and model selection (src/posctl_stress.py). Data: PhysioNet eegmat 1.0.0. Seeds 11, 22, 33.
+Arms: official recipe (pretrained), same with random initial weights, and our M2-adapt LP-FT recipe with the
+DTU 2020 tuned settings. Pass rule, fixed now: official-arm mean test balanced accuracy >= 0.6756 and mean
+AUROC >= 0.7405 (published minus 0.05; the test set has only 4 subjects). PASS supports a working pipeline;
+FAIL is reported as such and weakens the P1 interpretation. Exploratory; no registered result changes.
+Outcome (2026-12-20, after the runs): FAIL. Official recipe, pretrained: test balanced accuracy 0.583 +- 0.025,
+AUROC 0.671 +- 0.014; random weights 0.625 / 0.711; M2 LP-FT recipe 0.534 / 0.695. Validation AUROC 0.889
+(pretrained) vs 0.799 (random). Weights file SHA-256 matches the official HuggingFace release
+(weighting666/CBraMod pretrained_weights.pth). Nothing was changed after seeing results; reported as a limitation
+(reports/posctl_stress.md).
+Follow-up (2026-12-20, approved by the author): the official CBraMod repository (github.com/wjq-learning/CBraMod,
+commit b9e9610) was run unchanged except for data paths, an lmdb stand-in (file-backed dict) and the CUDA index,
+with the same weights file. Its preprocessing gave the same 1343/172/192 split. Test balanced accuracy
+0.576 +- 0.026, AUROC 0.686 +- 0.051 (seeds 3407, 11, 22, 33). Our integration matches the official code; the
+published 0.7256 was not reproduced by either. Our vendored model files are identical to the official ones.
+
+## D-025 Commit messages rewritten; release v1.1.0
+Date: 2026-12-20.
+At the author's request, "Co-Authored-By" trailers naming an AI assistant were removed from all commit messages
+(git filter-branch --msg-filter). Trees, authors and author/commit dates are unchanged; only hashes changed:
+5997fa2 -> e289c8a (protocol frozen, 2026-12-18 08:32:06 +0530), 9147afe -> 06ce63d, a28ce25 -> 951c9a1
+(tag v1.0.0). The pre-rewrite v1.0.0 snapshot remains archived on Zenodo (10.5281/zenodo.25437386).
+Release v1.1.0 adds the CBraMod positive control (D-024).

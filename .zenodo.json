@@ -1,0 +1,10 @@
+{
+  "title": "Code, protocol and results for evaluating EEG foundation models on ear-EEG auditory attention decoding",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Singh, Ravneet", "affiliation": "School of Computing and AI, Lovely Professional University, Phagwara, Punjab, India"}
+  ],
+  "description": "Analysis code, frozen study protocol, configuration files, split index files, per-listener results and decision log for a preregistered evaluation of the CBraMod EEG foundation model for auditory attention decoding on in-ear and around-ear EEG, with envelope-only controls and a foundation-model positive control. No EEG data and no manuscript are included.",
+  "keywords": ["auditory attention decoding", "ear-EEG", "EEG foundation models", "deep learning", "hearing aids", "shortcut learning", "preregistration"],
+  "license": "cc-by-4.0"
+}

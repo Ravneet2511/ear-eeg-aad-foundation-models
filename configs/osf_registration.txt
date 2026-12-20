@@ -2,3 +2,6 @@ Public timestamped protocol (gate G3)
 repo: https://github.com/Ravneet2511/ear-eeg-aad-foundation-models
 commit: 5997fa2a9213f336d503d68c4b3a5be09339f6a3
 frozen: 2026-12-18 (PROTOCOL.md, DECISIONS.md D-001..D-017)
+note (2026-12-20): commit messages were rewritten to remove automated co-author trailers; file contents and
+commit dates are unchanged. The registration commit 5997fa2a9213f336d503d68c4b3a5be09339f6a3 is now
+e289c8a549562b0a6d154e25e33487c10ee83e84 (see DECISIONS.md D-025).
