@@ -234,3 +234,28 @@ def val_b_rows(dataset: str, fold: int) -> pd.DataFrame:
     in_b = _units(df).apply(lambda u: not (u & half_a)).to_numpy()
     sel = df[df.listener_id.isin(val_l).to_numpy() & in_b]
     return sel[["listener_id", "trial_id", "segment_id"]].assign(partition="val_b").astype(str)
+
+
+def calib_rows(dataset: str, fold: int) -> pd.DataFrame:
+    """Calibration cell (P2): test listeners x trials whose units are all in half A.
+
+    Never enters training (training uses training listeners x half A). A test listener's calibration
+    minutes come from here and the evaluation from half B, so no audio item is shared (PROTOCOL.md 4).
+    """
+    import ast
+    meta = {}
+    for line in (SPLITS / f"{dataset}_split_meta.yaml").read_text().splitlines():
+        k, v = line.split(": ", 1)
+        try:
+            meta[k] = ast.literal_eval(v)
+        except (ValueError, SyntaxError):
+            meta[k] = v
+    if meta["half_A"] == "listener-only":
+        raise ValueError(f"{dataset}: listener-only split has no half A")
+    half_a = set(meta["half_A"])
+    df = pd.read_csv(ROOT / "data" / "inventory" / f"{dataset}_trials.csv")
+    df = df[df.n_talkers == 2].reset_index(drop=True)
+    test = set(meta["folds"][fold])
+    in_a = _units(df).apply(lambda u: u <= half_a).to_numpy()
+    sel = df[df.listener_id.isin(test).to_numpy() & in_a]
+    return sel[["listener_id", "trial_id", "segment_id"]].assign(partition="calib").astype(str)

@@ -1,8 +1,9 @@
 # EEG foundation models for auditory attention decoding on wearable electrodes: status and instructions
 
-Status as of 16 December 2026. Data, splits, linear baselines, null controls, training code, tuning and
-frozen probes are done; KC0b-KC4 pass (KC0 provisional). Next: the M2-adapt recipe comparison (gate G1,
-validation only) and the B2 strength check (G2), then OSF registration (G3) before any test scoring.
+Status as of 20 December 2026. All registered analyses are scored on test data: P1 not supported
+(`reports/P1_result.md`); S4, P2, P3, P4, test-time controls and frozen probes in `reports/EXTRA_results.md`
+(D-021 T* for DTU S-full, D-022 Ear-SAAD probe features). Manuscript: `paper/main.tex` compiles to
+`paper/main.pdf` with tectonic (conda env `tex`). Open: author name, affiliation, email, funding line and venue.
 
 Read this file first. `PROTOCOL.md` is the protocol of record. `DECISIONS.md` lists the implementation
 decisions with their evidence.

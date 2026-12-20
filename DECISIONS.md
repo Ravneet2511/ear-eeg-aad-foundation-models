@@ -170,3 +170,65 @@ G2 now requires B2 on S-full test to be above chance at 5 s and within 5 pp of i
 the CoupleFlow comparison is reported as context. Decided before any test scoring. B2's architecture
 stays the reference one; `train.py --layers/--filters/--spatial` and zero-padding of windows shorter
 than the receptive field (`b2_dilated.py`) were added for the sweep and do not change the reference model.
+
+## D-018 G2 passed; Ear-SAAD B1 test tables regenerated; MESD numerical guard
+Date: 2026-12-18 (after registration commit 5997fa2).
+G2 passed: B2 on DTU 2020 S-full test 0.706 at 5 s (n = 44, Wilcoxon vs 0.5 p = 3.8e-09), 1.4 pp below
+its validation level; envelope-only twin 0.503 (`reports/G2_result.md`).
+The Ear-SAAD B1 tables (`reports/tables/b1_li_earsaad_*.csv`) were produced on 2026-12-15, before the
+talker-disjoint split (D-015), so their test partition is not the registered one. They are moved to
+`reports/tables/_superseded_D015/` unread and regenerated on the registered split. B1 is T* for
+Ear-SAAD E-around (`configs/tstar.json`), so P1 uses only the regenerated tables.
+`src/evaluate.mesd` now clips window accuracy at 1 - 1e-6. A listener at 100 % accuracy for one window
+length made the chain model divide by zero and the point was silently skipped. The change affects only
+such points; MESD tests pass unchanged. Found in a validation dry run of `scripts/analyze_test.py`
+before any test result of P1 was read.
+
+## D-019 Ear-SAAD sub-06 has no trial under the talker-disjoint split; P1 n = 33
+Date: 2026-12-19 (after test scoring; found while checking listener counts, no analysis changed).
+All six sub-06 trials pair a talker from {1, 2, 3} with a talker from {4, 5, 6} (`data/inventory/earsaad_events_all.csv`),
+so under the talker-disjoint halves of D-015 every sub-06 trial is a mixed trial and is discarded. sub-06 appears in no
+partition of any fold (`data/splits/earsaad_fold*.csv`). This follows from D-015, which predates registration, but the
+registered sample sizes (Ear-SAAD n = 15, P1 n = 34) were not updated when D-015 was adopted. Effective sizes: Ear-SAAD
+n = 14, P1 n = 33. Sensitivity at n = 33 (80 % power, alpha = 0.05): dz = 0.44 (registered 0.43). Reported as a deviation.
+
+## D-020 P2 calibration procedure fixed; S4 and probe test scoring run after the main analysis
+Date: 2026-12-19 (after the P1 test analysis; the registered protocol names P2's data cell and budgets but not the update rule).
+Fixed in `src/calibrate.py` before any calibration result was read: start from the MAIN seed-11 checkpoint of the
+listener's test fold; take the listener's calibration cell (test listener x half A, `splits.calib_rows`), shuffle its
+5-s windows with a seed from the listener id and use the first 12, 24 or 60 windows (1, 2, 5 min); 60 AdamW steps,
+batch 12 drawn with replacement, shifted same-stream negatives, the main run's tuned lr and weight decay, M2-adapt fully
+trainable with its layer-decay groups, no early stopping; score the listener's half-B test trials on the main grid.
+B2 and M2-adapt get the same windows and steps. Budget 0 rescores the checkpoint. Envelope-only twins are calibrated at
+5 min from their own checkpoints. Deviation: seed 11 only (protocol: seeds averaged), to fit the GPU budget.
+The first run (B2, DTU 2020 E-in, fold 0) doubled as the pipeline check; nothing was changed after it.
+S4 (`scripts/run_s4.py`) and frozen-probe test scoring (`scripts/run_probes_test.py`) use the registered definitions.
+S4 reads the superseded Ear-SAAD split through `EEG_SPLITS_DIR` (`src/data/windows.py`); default behaviour is unchanged.
+
+## D-021 T* for DTU 2020 S-full (needed by P4) is B2
+Date: 2026-12-20 (after test scoring of P1; no P4 test result read before this choice).
+G1 chose T* only for the two P1 setups. P4 compares M2-adapt with T* on DTU 2020 S-full, so T* is chosen there with
+the same rule (higher validation accuracy at 5 s, B1 vs B2), scored on the val_b cell (validation listeners x half B)
+that both models already had: B2 0.727, B1 0.710 (mean of per-listener accuracy over 5 folds); fold 0 alone gives
+B2 0.712, B1 0.665. Both readings pick B2. PTA for P4 = mean audiogram threshold at 500, 1000, 2000 and 4000 Hz over
+both ears (`participants.tsv`); the group label is the dataset's own hearing_status.
+
+## D-022 Ear-SAAD frozen-probe features re-extracted for test scoring
+Date: 2026-12-20 (during probe test scoring).
+The feature cache for Ear-SAAD held only trials 1-4 per listener, extracted before the talker-disjoint split
+(D-015), so probe test scoring failed on missing trials. `scripts/run_probes_earsaad_test.py` extracts the
+missing trials (existing files kept) and refits each Ear-SAAD probe with the unchanged recipe (ridge, lambda chosen
+on validation listeners), then scores test. The probe validation numbers for Ear-SAAD therefore come from this
+refit, on the registered split. Probe results are descriptive (no envelope-only twin for probes).
+
+## D-023 Writing audit: text corrections and post hoc P1 sensitivity analysis
+Date: 2026-12-20 (after all test results were final; no model was retrained and no registered result changed).
+Manuscript rewritten and audited (reports/writing_audit/). Corrections traced to logged files or verified sources:
+shortcut range 0.65-0.98 (was 0.68-0.98, unsourced); EOG-only model trained on AV-GC-AAD EOG channels (was
+stated as DTU 2018); Ear-SAAD within-listener MESD published values 35.4/160/441 s reported beside ours
+(35.5/155/629 s, uncapped); seed-11 basis of twins, controls, P2 and S4 references disclosed; 2 linear-probe
+epochs added to the epoch cap description; CoupleFlow, Rotaru and Geirhos claims rephrased to match the sources.
+Post hoc, descriptive: P1 tie handling. 9 of 33 pairs are capped under both models and are dropped by the
+registered Wilcoxon (zero_method="wilcox"); 18 of the 24 informative pairs favour T*. Pratt, zsplit, sign test
+and caps of 300/1200 s all give one-sided p > 0.99 (scripts/p1_sensitivity.py, reports/P1_sensitivity.md).
+The registered P1 verdict is unchanged.

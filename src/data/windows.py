@@ -16,6 +16,7 @@ valid (not all-NaN) channels are NaN. Excluded counts are returned for logging.
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -25,7 +26,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 CANON = ROOT / "data" / "canonical"
-SPLITS = ROOT / "data" / "splits"
+# EEG_SPLITS_DIR selects another split directory (S4 only: the superseded Ear-SAAD split, D-015)
+SPLITS = Path(os.environ.get("EEG_SPLITS_DIR", ROOT / "data" / "splits"))
 ENV_FS = 64
 STREAMS = {"fm": ("eeg_fm", 200), "base": ("eeg_base", 64)}
 TRAIN_WIN_S = 5
@@ -64,7 +66,12 @@ def load_trial(ds: str, lid: str, tid: str, setup: str, stream: str) -> Trial | 
         if g not in f.attrs:
             return None
         names = [n.decode() for n in f.attrs["ch_names"]]
-        x = f[key][()][[names.index(n.decode()) for n in f.attrs[g]]].astype(np.float32)
+        if setup == "EOG":  # EOG is stored apart from the EEG (64-Hz base pipeline only); EOG-only model, P3
+            if stream != "base":
+                return None
+            x = f["eog"][()].astype(np.float32)
+        else:
+            x = f[key][()][[names.index(n.decode()) for n in f.attrs[g]]].astype(np.float32)
         ea, ec = f["env_att"][()].astype(np.float32), f["env_comp"][()].astype(np.float32)
         meta = {k: f.attrs[k] for k in ("hearing_status", "condition", "segment_id") if k in f.attrs}
         swap = float(f.attrs.get("side_swap_time_s", -1.0))
@@ -86,6 +93,9 @@ def load_partition(ds: str, fold: int, part: str, setup: str, stream: str) -> li
     if part == "val_b":  # content-disjoint validation cell (gate G1), see splits.val_b_rows
         from src.data.splits import val_b_rows
         sp = val_b_rows(ds, fold)
+    elif part == "calib":  # P2 calibration cell: test listeners x half A, see splits.calib_rows
+        from src.data.splits import calib_rows
+        sp = calib_rows(ds, fold)
     else:
         sp = load_split(ds, fold)
         sp = sp[sp.partition == part]

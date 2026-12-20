@@ -79,7 +79,7 @@ def mesd(tau, p, n_min: int = 5, p0: float = 0.8, c: float = 0.65, cap: float | 
     """
     tau, p = np.asarray(tau, float), np.asarray(p, float)
     keep = p > 0.5
-    tau, p = tau[keep], p[keep]
+    tau, p = tau[keep], np.minimum(p[keep], 1 - 1e-6)  # p = 1 would divide by zero in the chain model
     if len(tau) < 2:
         return (cap if cap is not None else np.nan), np.nan, np.nan, np.nan, True
     order = np.argsort(tau)

@@ -17,3 +17,7 @@ __pycache__/
 reports/tables/b1_li_*.csv
 reports/**/_superseded*/
 reports/compute_trial_raw.jsonl
+
+# manuscript is not released with the code
+/paper/
+/reports/writing_audit/
