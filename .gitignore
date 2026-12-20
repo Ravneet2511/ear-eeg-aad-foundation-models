@@ -21,3 +21,9 @@ reports/compute_trial_raw.jsonl
 # manuscript is not released with the code
 /paper/
 /reports/writing_audit/
+
+# public repository holds code and results only
+*.md
+*.bat
+configs/osf_registration.txt
+*DONE
