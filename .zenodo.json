@@ -7,7 +7,7 @@
       "affiliation": "School of Computing and AI, Lovely Professional University, Phagwara, Punjab, India"
     }
   ],
-  "description": "Analysis code, configuration files, split index files and per-listener results for an evaluation of the CBraMod EEG foundation model for auditory attention decoding on in-ear and around-ear EEG, with envelope-only controls and a foundation-model positive control. No EEG data and no manuscript are included.",
+  "description": "Analysis code, configuration files, split index files and per-listener results for an evaluation of the CBraMod EEG foundation model for auditory attention decoding on in-ear and around-ear EEG, with envelope-only controls, a foundation-model positive control and an exploratory late fusion of the linear decoder with frozen foundation-model features. No EEG data and no manuscript are included.",
   "keywords": [
     "auditory attention decoding",
     "ear-EEG",
